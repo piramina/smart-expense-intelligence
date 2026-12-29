@@ -1,0 +1,21 @@
+import { z } from "zod";
+
+export const registerSchema = z.object({
+  name: z.string()
+    .trim()
+    .min(2, "Name must contain at least 2 characters")
+    .max(100),
+
+  email: z.string()
+    .trim()
+    .email("Invalid email address")
+    .max(254)
+    .transform((value) => value.toLowerCase()),
+
+  password: z.string()
+    .min(15, "Password must contain at least 15 characters")
+    .refine(
+      (value) => Buffer.byteLength(value, "utf8") <= 72,
+      "Password must not exceed 72 bytes"
+    ),
+});
