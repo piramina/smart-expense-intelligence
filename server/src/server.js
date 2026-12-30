@@ -7,6 +7,10 @@ const PORT = process.env.PORT || 5001;
 
 const startServer = async () => {
   try {
+
+    if (!/^[a-f0-9]{64}$/i.test(process.env.JWT_SECRET || "")) {
+      throw new Error("JWT_SECRET is missing or invalid");
+    }
     await connectDB();
     await User.init();
 
